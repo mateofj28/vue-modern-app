@@ -56,13 +56,17 @@ npm run dev
 src/
 ├── components/          # Componentes reutilizables
 │   ├── __tests__/      # Tests de componentes
-│   └── WelcomeCard.vue # Componente de ejemplo
+│   ├── WelcomeCard.vue # Componente de ejemplo
+│   └── ChatApp.vue     # Componente principal del chat
 ├── stores/             # Stores de Pinia
+│   ├── __tests__/      # Tests de stores
 │   ├── counter.ts      # Store contador
-│   └── user.ts         # Store de usuarios
+│   ├── user.ts         # Store de usuarios
+│   └── chat.ts         # Store del chat
 ├── views/              # Vistas/páginas
 │   ├── HomeView.vue    # Página principal
-│   └── AboutView.vue   # Página acerca de
+│   ├── AboutView.vue   # Página acerca de
+│   └── ChatView.vue    # Vista del chat
 ├── router/             # Configuración de rutas
 │   └── index.ts        # Router principal
 ├── style.css           # Estilos globales con Tailwind
@@ -82,6 +86,7 @@ src/
 - ✅ **Formateo** - Prettier para consistencia
 - ✅ **Build Optimizado** - Vite para builds rápidos
 - ✅ **Vue DevTools** - Soporte completo para debugging
+- ✅ **Chat en Tiempo Real** - Sistema de chat completo con múltiples salas
 
 ## 🧪 Testing
 
@@ -118,6 +123,32 @@ npm run preview
 ```
 
 Los archivos de build se generan en la carpeta `dist/`.
+
+## 💬 Sistema de Chat
+
+El proyecto incluye un sistema de chat completo con las siguientes características:
+
+### Funcionalidades del Chat
+- **Múltiples salas de chat** - Cambia entre diferentes conversaciones
+- **Mensajes en tiempo real** - Interfaz reactiva con Pinia
+- **Bot automático** - Respuestas inteligentes simuladas
+- **Indicador de escritura** - Muestra cuando alguien está escribiendo
+- **Usuarios en línea** - Lista de usuarios activos
+- **Mensajes no leídos** - Contador de mensajes pendientes
+- **Eliminar mensajes** - Gestión de conversaciones
+- **Timestamps** - Marca de tiempo en cada mensaje
+- **Responsive** - Funciona en móvil y desktop
+
+### Cómo usar el Chat
+1. Ve a `/chat` o haz clic en "💬 Chat" en la navegación
+2. Selecciona una sala de chat en la barra lateral
+3. Escribe tu mensaje y presiona Enter o "Enviar"
+4. El bot responderá automáticamente después de unos segundos
+5. Usa los botones para limpiar el chat o eliminar mensajes específicos
+
+### Stores del Chat
+- **`useChatStore`** - Gestiona mensajes, salas y estado del chat
+- **Tests incluidos** - Cobertura completa con Vitest
 
 ## 🔧 Configuración
 

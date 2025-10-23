@@ -19,6 +19,9 @@ const count = ref(0)
             <RouterLink to="/about" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md">
               About
             </RouterLink>
+            <RouterLink to="/chat" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md flex items-center">
+              💬 Chat
+            </RouterLink>
           </nav>
         </div>
       </div>
