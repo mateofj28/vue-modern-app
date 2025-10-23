@@ -7,6 +7,11 @@ export interface Message {
   sender: 'user' | 'bot'
   timestamp: Date
   avatar?: string
+  type?: 'text' | 'file' | 'image'
+  fileUrl?: string
+  fileName?: string
+  fileSize?: number
+  reactions?: { [emoji: string]: string[] } // emoji -> array of user names
 }
 
 export interface ChatRoom {
@@ -43,13 +48,23 @@ export const useChatStore = defineStore('chat', () => {
   )
 
   // Actions
-  function addMessage(text: string, sender: 'user' | 'bot' = 'user') {
+  function addMessage(
+    text: string, 
+    sender: 'user' | 'bot' = 'user',
+    type: 'text' | 'file' | 'image' = 'text',
+    fileData?: { url: string; name: string; size: number }
+  ) {
     const message: Message = {
       id: Date.now().toString(),
       text,
       sender,
       timestamp: new Date(),
-      avatar: sender === 'user' ? '👤' : '🤖'
+      avatar: sender === 'user' ? '👤' : '🤖',
+      type,
+      fileUrl: fileData?.url,
+      fileName: fileData?.name,
+      fileSize: fileData?.size,
+      reactions: {}
     }
     
     messages.value.push(message)
@@ -57,7 +72,9 @@ export const useChatStore = defineStore('chat', () => {
     // Update last message in current room
     const room = chatRooms.value.find(r => r.id === currentRoomId.value)
     if (room) {
-      room.lastMessage = text.length > 30 ? text.substring(0, 30) + '...' : text
+      const lastMessageText = type === 'file' ? `📎 ${fileData?.name || 'Archivo'}` : 
+                             type === 'image' ? '🖼️ Imagen' : text
+      room.lastMessage = lastMessageText.length > 30 ? lastMessageText.substring(0, 30) + '...' : lastMessageText
     }
   }
 
@@ -149,6 +166,52 @@ export const useChatStore = defineStore('chat', () => {
     }
   }
 
+  function addReaction(messageId: string, emoji: string, userName: string = 'Usuario') {
+    const message = messages.value.find(m => m.id === messageId)
+    if (message) {
+      if (!message.reactions) {
+        message.reactions = {}
+      }
+      if (!message.reactions[emoji]) {
+        message.reactions[emoji] = []
+      }
+      if (!message.reactions[emoji].includes(userName)) {
+        message.reactions[emoji].push(userName)
+      }
+    }
+  }
+
+  function removeReaction(messageId: string, emoji: string, userName: string = 'Usuario') {
+    const message = messages.value.find(m => m.id === messageId)
+    if (message && message.reactions && message.reactions[emoji]) {
+      const index = message.reactions[emoji].indexOf(userName)
+      if (index > -1) {
+        message.reactions[emoji].splice(index, 1)
+        if (message.reactions[emoji].length === 0) {
+          delete message.reactions[emoji]
+        }
+      }
+    }
+  }
+
+  function uploadFiles(files: File[]) {
+    files.forEach(file => {
+      const fileUrl = URL.createObjectURL(file)
+      const type = file.type.startsWith('image/') ? 'image' : 'file'
+      
+      addMessage(
+        type === 'image' ? 'Imagen compartida' : `Archivo: ${file.name}`,
+        'user',
+        type,
+        {
+          url: fileUrl,
+          name: file.name,
+          size: file.size
+        }
+      )
+    })
+  }
+
   // Initialize with welcome message
   addMessage('¡Hola! Bienvenido al chat. ¿En qué puedo ayudarte hoy?', 'bot')
 
@@ -169,6 +232,9 @@ export const useChatStore = defineStore('chat', () => {
     switchRoom,
     setTyping,
     clearMessages,
-    deleteMessage
+    deleteMessage,
+    addReaction,
+    removeReaction,
+    uploadFiles
   }
 })

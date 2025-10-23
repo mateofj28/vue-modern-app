@@ -57,7 +57,10 @@ src/
 ├── components/          # Componentes reutilizables
 │   ├── __tests__/      # Tests de componentes
 │   ├── WelcomeCard.vue # Componente de ejemplo
-│   └── ChatApp.vue     # Componente principal del chat
+│   ├── ChatApp.vue     # Componente principal del chat
+│   ├── EmojiPicker.vue # Selector de emojis
+│   ├── FileUpload.vue  # Subida de archivos
+│   └── MessageSearch.vue # Búsqueda de mensajes
 ├── stores/             # Stores de Pinia
 │   ├── __tests__/      # Tests de stores
 │   ├── counter.ts      # Store contador
@@ -137,14 +140,23 @@ El proyecto incluye un sistema de chat completo con las siguientes característi
 - **Mensajes no leídos** - Contador de mensajes pendientes
 - **Eliminar mensajes** - Gestión de conversaciones
 - **Timestamps** - Marca de tiempo en cada mensaje
-- **Responsive** - Funciona en móvil y desktop
+- **Emojis y reacciones** - Selector de emojis y reacciones a mensajes
+- **Compartir archivos** - Subida de archivos e imágenes con preview
+- **Búsqueda de mensajes** - Buscar en el historial de conversaciones
+- **Arrastrar y soltar** - Arrastra archivos directamente al chat
+- **Vista previa de imágenes** - Click para ver imágenes en tamaño completo
+- **Responsive** - Funciona perfectamente en móvil y desktop
 
 ### Cómo usar el Chat
 1. Ve a `/chat` o haz clic en "💬 Chat" en la navegación
 2. Selecciona una sala de chat en la barra lateral
 3. Escribe tu mensaje y presiona Enter o "Enviar"
-4. El bot responderá automáticamente después de unos segundos
-5. Usa los botones para limpiar el chat o eliminar mensajes específicos
+4. **Emojis**: Haz clic en 😊 para agregar emojis a tus mensajes
+5. **Archivos**: Haz clic en 📎 para adjuntar archivos o arrastra archivos al chat
+6. **Búsqueda**: Usa 🔍 para buscar mensajes anteriores
+7. **Reacciones**: Haz clic en 😊 junto a cualquier mensaje para reaccionar
+8. El bot responderá automáticamente después de unos segundos
+9. Usa los botones para limpiar el chat o eliminar mensajes específicos
 
 ### Stores del Chat
 - **`useChatStore`** - Gestiona mensajes, salas y estado del chat
